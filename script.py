@@ -95,7 +95,7 @@ def is_relevant(title):
     keywords = [
         "funding", "raises", "raised", "acquire", "acquired",
         "launch", "launches", "partnership", "investment",
-        "expansion", "deal", "merger"
+        "expansion", "deal", "merger", "merged", "invested", "deals", "launched", "expands", "fundings", "Synergy", "Burn rate", "Surpasses","Early Mover","Stealthy"
     ]
     return any(k in title.lower() for k in keywords)
 
@@ -147,7 +147,8 @@ all_articles = []
 for startup in startups:
     query = f"{startup} (funding OR acquisition OR launch) after:2026-01-01"
     encoded_query = quote_plus(query)
-
+    
+# Dynamic Query
     google_url = f"https://news.google.com/rss/search?q={encoded_query}"
     feed = feedparser.parse(google_url)
 
